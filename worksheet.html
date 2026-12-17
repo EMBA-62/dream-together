@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Brutethink worksheet</title>
+<style>
+.sheet{background:#fff;color:#111;width:8.5in;max-width:100%;margin:20px auto;padding:.45in .5in;border:1px solid #bbb;font:14px/1.35 system-ui,sans-serif}.sheet h1{font-size:23px;margin:0 0 3px}.sheet h2{font-size:16px;margin:0 0 3px}.sheet p{margin:0 0 7px}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}.sheet th{text-align:left;font-size:13px;padding:3px 6px;border-bottom:2px solid #111}.sheet td{border-bottom:1px solid #999;border-right:1px solid #ddd;height:.348in;padding:2px 6px;vertical-align:bottom;overflow:hidden}.sheet td:last-child{border-right:0}.sheet td:first-child{font-size:12px;color:#555}
+.w0{width:.3in}.w1{width:1.45in}.w2{width:2.05in}.line{border-bottom:1px solid #777;height:.34in}.box{border:1px solid #777;border-radius:8px;padding:9px 11px;margin:0 0 .13in}.ex{font-size:13px;color:#444}.start{font-size:16px;font-weight:700;color:#111}
+@media print{@page{size:letter;margin:0}body{background:#fff}nav,.ctl{display:none!important}main{padding:0;margin:0;max-width:none}.sheet{margin:0;border:0;width:8.5in;height:10.98in;overflow:hidden;break-after:page}.sheet:last-child{break-after:auto}}
+</style></head><body>
+<nav aria-label="Site"><a href="index.html">The idea</a><a href="prototype.html">Beat the dream</a><a href="brutethink.html">Idea tool</a><a href="worksheet.html" aria-current="page">Printable worksheet</a></nav>
+<main style="max-width:8.9in"><div class="ctl"><h1>Brutethink on paper</h1><p>Some people think better with a pen. Print both sides, take ten minutes, and don't judge anything until you turn the page over.</p>
+<div class="row"><input id="pr" aria-label="Your problem (optional)" placeholder="Your problem (optional)" style="flex:1;min-width:230px"><button id="rw">Random word</button><button id="bl">Leave it blank</button><button class="go" id="go">Print</button><a class="btn" href="worksheet.pdf" download>Download the blank PDF</a></div></div>
+<section class="sheet"><h1>Brutethink, one word at a time</h1><p>Write your starting word on line 1. Let each word make you think of the next. At every word, write one thing about it, then use that to ask a "what if" about your problem. Silly is good. Skip a box if nothing comes. <b>Don't judge yet.</b></p>
+<p><b>My problem</b></p><div class="line" id="pp" style="height:.26in;margin:-6px 0 8px"></div>
+<table><thead><tr><th class="w0"></th><th class="w1">Word</th><th class="w2">One thing about it</th><th>What if…</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="ex" style="margin-top:7px">Example. The problem is computers that get swamped when one site fails. Word, <b>dream</b>. One thing about it, <b>it rehearses scary things</b>. What if <b>the computers practiced for failure every night?</b></p></section>
+<section class="sheet"><h1>Now you may judge</h1><p>Star your three favorites on the front. Pick the one that surprised you most and work through these.</p>
+<div class="box"><h2>1. The idea in one sentence a child would understand</h2><div class="line"></div><div class="line"></div></div>
+<div class="box"><h2>2. Flip it</h2><p class="ex">What does everyone assume about this problem? Write the exact opposite. How could the opposite be true?</p><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="box"><h2>3. Who else has this problem?</h2><p class="ex">Think of a nurse, farmer, builder, artist or coach. Who faces the same thing for a completely different reason? Ask one of them.</p><div class="line"></div><div class="line"></div><p class="ex" style="margin-top:8px">What they told me</p><div class="line"></div><div class="line"></div></div>
+<div class="box"><h2>4. Go and watch</h2><p class="ex">Where could you see this problem happen? What surprised you when you looked?</p><div class="line"></div><div class="line"></div></div>
+<div class="box"><h2>5. The cheapest test you could do this week</h2><div class="line"></div><div class="line"></div></div>
+<p class="ex">In a group, everyone fills in the front alone first. Then share, build on each other's ideas, and choose together.</p><p class="ex">Brutethink comes from Michael Michalko's book Thinkertoys. Online version at emba-62.github.io/dream-together</p></section></main>
+<script src="words.js"></script><script>
+const $=i=>document.getElementById(i);$('tb').innerHTML=Array.from({length:20},(_,i)=>`<tr><td>${i+1}</td><td${i?'':' id="w1" class="start"'}></td><td></td><td></td></tr>`).join('');
+$('rw').onclick=()=>$('w1').textContent=randomWord();$('bl').onclick=()=>$('w1').textContent='';$('pr').oninput=()=>$('pp').textContent=$('pr').value;$('go').onclick=()=>print();
+if(!new URLSearchParams(location.search).has('blank'))$('w1').textContent=randomWord();
+</script></body></html>

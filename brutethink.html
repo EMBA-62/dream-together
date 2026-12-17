@@ -1,47 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brutethink, one word at a time</title>
-<style>
-:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--mut:#5f5f66;--line:#d5d5d5;--acc:#1b64be;--star:#fff3cf}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--card:#212226;--ink:#ececf0;--mut:#a5a5ad;--line:#3a3b41;--acc:#84b9f3;--star:#3d3420}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 70px}
-h1{font-size:28px;margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 12px}.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
-label{display:block;font-weight:600;margin:14px 0 4px}label span{font-weight:400;color:var(--mut)}
-input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}textarea{min-height:64px;resize:vertical}
-button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}button.go{background:var(--acc);color:var(--card);font-weight:600}
-button:disabled{opacity:.45;cursor:default}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.word{font-size:38px;font-weight:700;margin:0}.trail{color:var(--mut);font-size:15px}progress{width:100%;height:8px;accent-color:var(--acc)}
+<link rel="stylesheet" href="style.css"><style>
+main{max-width:760px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}label{display:block;font-weight:600;margin:14px 0 4px}label span{font-weight:400;color:var(--mut)}input,textarea{width:100%}textarea{min-height:64px;resize:vertical}
+.word{font-size:42px;font-weight:700;margin:0;line-height:1.2}.trail{color:var(--mut);font-size:15px}progress{width:100%;height:8px;accent-color:var(--dream)}
 ul{list-style:none;padding:0;margin:0}li{border-top:1px solid var(--line);padding:10px;display:flex;gap:10px}li.on{background:var(--star)}li button{border:0;padding:2px 6px;font-size:22px;line-height:1}li small{color:var(--mut);display:block}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
-@media print{button,#work,#top p{display:none}}
-</style></head><body><main>
+.ex{border-left:4px solid var(--dream);padding:2px 0 2px 14px}.ex p{margin:0 0 6px}
+@media print{button,.btn,#work,#top p,nav,.foot{display:none!important}body{background:#fff}}
+</style></head><body><nav aria-label="Site"><a href="index.html">The idea</a><a href="prototype.html">Beat the dream</a><a href="brutethink.html" aria-current="page">Idea tool</a><a href="worksheet.html">Printable worksheet</a></nav><main>
 <div id="top"><h1>Brutethink, one word at a time</h1><p class="mut">Start from a random word. Let each word spark the next. At every word, force a "what if" about your problem, even a silly one. Judge nothing until the end.</p></div>
 <section id="setup"><label for="prob">What problem are you working on?</label><textarea id="prob" placeholder="For example, how might we make clean hands effortless before entering a patient room?"></textarea>
-<div class="row"><button class="go" id="begin">Give me a random word</button></div></section>
+<div class="row"><button class="go" id="begin">Give me a random word</button><button id="exb" aria-expanded="false">Show me how it works</button><a class="btn" href="worksheet.html">I prefer paper</a></div><div class="ex" id="ex" hidden style="margin-top:18px"><p class="mut">The problem was computers that get swamped when one site fails. The random word was <b>subway</b>.</p><p><b>subway</b> has express tracks. What if urgent work had its own express lane?</p><p><b>concert</b> has an opening act. What if fake traffic warmed things up before the real show?</p><p><b>bats</b> leave a cave without colliding. What if everything moved in a set order?</p><p><b>dream</b> rehearses scary things. What if the computers practiced for failure every night?</p><p class="mut">Most words led nowhere. One became <a href="index.html">the whole idea</a>.</p></div></section>
 <section id="work" hidden><progress id="bar" max="20" value="0" aria-label="Words done"></progress><p class="trail" id="trail"></p>
 <p class="mut" id="n"></p><p class="word" id="word" aria-live="polite"></p>
 <div class="row" id="rr"><button id="reroll">Different word</button></div>
 <label for="feat">One thing about it <span>(what it does, has or feels like)</span></label><input id="feat" autocomplete="off">
 <label for="what">What if <span id="pl"></span></label><textarea id="what"></textarea><p class="mut" id="nudge"></p>
 <label for="next">What word does it make you think of next?</label><input id="next" autocomplete="off">
-<div class="row"><button class="go" id="step">Next word</button><button id="stuck">I'm stuck, nudge me</button><button id="finish">Finish early</button></div></section>
+<div class="row"><button class="go" id="step">Next word</button><button id="back">Back</button><button id="stuck">I'm stuck, nudge me</button><button id="finish">Finish early</button></div></section>
 <section id="pool" hidden><h2>Your ideas so far</h2><p class="mut" id="ph"></p><ul id="list"></ul>
-<div class="row" id="end"><button class="go" id="copy">Copy everything</button><button id="print">Print or save as PDF</button><button id="again">Start over</button><span id="msg" role="status"></span></div></section>
-<p class="mut">Everything stays in this browser. Nothing is sent anywhere. Brutethink is a technique from Michael Michalko's book <i>Thinkertoys</i>.</p>
-</main><script>
-const W="lighthouse umbrella volcano accordion beehive compass subway origami glacier trampoline lantern magnet hourglass kite submarine cactus orchestra passport snowflake telescope parachute chessboard fireworks hammock jukebox bicycle library mirror octopus pinball quilt rainbow saxophone toaster windmill zipper airport bakery carousel dentist escalator greenhouse harbor igloo jellyfish keyboard lemonade marathon necklace orchard popcorn quarry rocket stadium tunnel vineyard waterfall aquarium candle drone elevator fingerprint helmet ladder metronome nest postcard raincoat seatbelt thermostat unicycle whistle bridge doorbell fountain juggler laundromat mailbox sandcastle vacuum xylophone zoo balloon campfire glove mousetrap newspaper paintbrush radio scarecrow toolbox violin tractor scaffold ledger gavel stethoscope gearbox easel".split(" ");
+<div id="deep" hidden><h2 style="margin-top:22px">Take your favorite further</h2><label for="d0">Say it in one sentence a child would understand</label><textarea id="d0"></textarea><label for="d1">Flip it <span>(what does everyone assume here, and how could the opposite be true?)</span></label><textarea id="d1"></textarea><label for="d2">Who has this same problem in a completely different job? <span>(then ask them)</span></label><textarea id="d2"></textarea><label for="d3">What is the cheapest test you could do this week?</label><textarea id="d3"></textarea></div><div class="row" id="end"><button class="go" id="copy">Copy everything</button><button id="print">Print or save as PDF</button><button id="again">Start over</button><span id="msg" role="status"></span></div></section>
+<p class="mut small foot">Everything stays in this browser. Nothing is sent anywhere. Brutethink is a technique from Michael Michalko's book <i>Thinkertoys</i>.</p>
+</main><script src="words.js"></script><script>
 const N=["What if your problem worked the way this does?","What if this happened every night while nobody was watching?","What if it were done before anyone needed it?","What if the opposite were true?","What if a child had to run it?","What if it cost nothing?","What would this word's owner do about your problem?","What if you took that one feature to the extreme?"];
-const $=i=>document.getElementById(i),K="brutethink2";let s={p:"",cur:"",rows:[],done:false};
+const $=i=>document.getElementById(i),K="brutethink2";let s={p:"",cur:"",rows:[],done:false,d:["","","",""]};
 const pick=a=>a[Math.floor(Math.random()*a.length)],save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
 function draw(){const on=!!s.cur;$("setup").hidden=on||s.done;$("work").hidden=!on||s.done;$("bar").value=s.rows.length;$("word").textContent=s.cur;$("n").textContent=`Word ${s.rows.length+1} of 20`;$("trail").textContent=s.rows.map(r=>r.w).join(" → ");$("rr").hidden=s.rows.length>0;$("step").textContent=s.rows.length==19?"Finish":"Next word";
- const ideas=s.rows.filter(r=>r.i);$("pool").hidden=!ideas.length&&!s.done;$("end").hidden=!s.done;$("ph").textContent=s.done?(s.p?s.p+" ":"")+"Now you may judge. Star the few worth a second look.":`${ideas.length} so far. No judging yet.`;
+ const ideas=s.rows.filter(r=>r.i);$("pool").hidden=!ideas.length&&!s.done;$("end").hidden=!s.done;$("back").hidden=!s.rows.length;$("deep").hidden=!s.done||!s.rows.some(r=>r.s);$("ph").textContent=s.done?(s.p?s.p+" ":"")+"Now you may judge. Star the few worth a second look.":`${ideas.length} so far. No judging yet.`;
  $("list").replaceChildren(...s.rows.filter(r=>r.i).map(r=>{const li=document.createElement("li"),d=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=r.w;d.append(b," ",r.i);sm.textContent=r.f;d.append(sm);if(s.done){const t=document.createElement("button");t.textContent=r.s?"★":"☆";t.setAttribute("aria-label",(r.s?"Unstar ":"Star ")+r.w);t.setAttribute("aria-pressed",!!r.s);t.onclick=()=>{r.s=!r.s;save();draw()};li.append(t);if(r.s)li.className="on"}li.append(d);return li}));save()}
 function clear(){["feat","what","next"].forEach(i=>$(i).value="");$("nudge").textContent="";$("feat").focus()}
 function keep(){const i=$("what").value.trim();s.rows.push({w:s.cur,f:$("feat").value.trim(),i:i?(/^what if/i.test(i)?i:"What if "+i):""})}
-$("begin").onclick=()=>{s.p=$("prob").value.trim();s.cur=pick(W);draw();clear()};$("reroll").onclick=()=>{s.cur=pick(W);draw();clear()};
+$("begin").onclick=()=>{s.p=$("prob").value.trim();s.cur=randomWord();draw();clear()};$("reroll").onclick=()=>{s.cur=randomWord();draw();clear()};
 $("step").onclick=()=>{const n=$("next").value.trim();if(!n&&s.rows.length<19){$("nudge").textContent="Type the next word first. The first one that comes to mind is the right one.";$("next").focus();return}keep();if(s.rows.length>=20){s.done=true;s.cur=""}else s.cur=n;draw();if(!s.done)clear()};
 $("stuck").onclick=()=>$("nudge").textContent=pick(N);$("finish").onclick=()=>{if($("what").value.trim())keep();s.done=true;s.cur="";draw()};
 $("next").onkeydown=e=>{if(e.key=="Enter")$("step").click()};$("print").onclick=()=>print();
-$("copy").onclick=async()=>{const t=`Problem. ${s.p}\n\nChain. ${s.rows.map(r=>r.w).join(", ")}\n\n`+s.rows.filter(r=>r.i).map(r=>(r.s?"★ ":"")+r.w+". "+r.i).join("\n");try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy was blocked. Use Print instead."}};
-$("again").onclick=()=>{if(confirm("Clear this run and start over?")){s={p:s.p,cur:"",rows:[],done:false};draw();$("prob").value=s.p}};
-try{const o=JSON.parse(localStorage.getItem(K));if(o&&o.rows)s=o}catch(e){}$("prob").value=s.p;draw();
+$("copy").onclick=async()=>{const t=`Problem. ${s.p}\n\nChain. ${s.rows.map(r=>r.w).join(", ")}\n\n`+s.rows.filter(r=>r.i).map(r=>(r.s?"★ ":"")+r.w+". "+r.i).join("\n")+["In one sentence","Flipped","Who else has this problem","Cheapest test"].map((t,i)=>s.d[i]?"\n\n"+t+". "+s.d[i]:"").join("");try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied."}catch(e){$("msg").textContent="Copy was blocked. Use Print instead."}};
+$("again").onclick=()=>{if(confirm("Clear this run and start over?")){s={p:s.p,cur:"",rows:[],done:false,d:["","","",""]};fillD();draw();$("prob").value=s.p}};
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&o.rows)s=Object.assign(s,o)}catch(e){}const fillD=()=>s.d.forEach((v,i)=>$("d"+i).value=v);fillD();s.d.forEach((_,i)=>$("d"+i).oninput=e=>{s.d[i]=e.target.value;save()});$("exb").onclick=()=>{const h=$("ex").hidden=!$("ex").hidden;$("exb").setAttribute("aria-expanded",!h)};$("back").onclick=()=>{const q=s.rows.pop(),n=s.cur;s.cur=q.w;draw();$("feat").value=q.f;$("what").value=q.i;$("next").value=n;$("what").focus()};$("prob").value=s.p;draw();
 </script></body></html>

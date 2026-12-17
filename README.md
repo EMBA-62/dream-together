@@ -1,11 +1,17 @@
 # Data Centers That Dream Together
 
-A class project on creative thinking, with two small tools that run in any browser.
+What if two data centers rehearsed losing each other every night?
 
-- **prototype.html** compares two ways of arranging work in a Kansas City data center that backs up one in St. Louis. One side is arranged once, on day one. The other rehearses losing St. Louis every night and may make one small change.
-- **brutethink.html** walks you through the random-word exercise that led to the idea.
-- **dream_model.py** is the simulation behind the prototype. Run it with `python dream_model.py`.
+**Try it at https://emba-62.github.io/dream-together/**
 
-In 200 simulated years, losing St. Louis would have overloaded a server on 49 percent of days with the day-one arrangement and 17 percent with the nightly dream.
+| Page | What it does |
+|---|---|
+| [Beat the dream](https://emba-62.github.io/dream-together/prototype.html) | Arrange the servers, lose St. Louis, then let a year pass and see how your plan holds up |
+| [Idea tool](https://emba-62.github.io/dream-together/brutethink.html) | The random-word exercise that led to the idea, one word at a time, for any problem |
+| [Printable worksheet](https://emba-62.github.io/dream-together/worksheet.html) | The same exercise on paper, two sides, alone or in a group |
 
-All numbers are invented. The cities are only an example. Built with AI assistance from Claude.
+## The simulation
+
+`python dream_model.py` runs 200 simulated years. With an arrangement set once on day one, losing St. Louis would have overloaded a server on 49 percent of days. With one small change allowed each night, that fell to 17 percent. `model.js` follows the same rules in the browser.
+
+All numbers are invented and the cities are only an example. Nothing you type leaves your browser. A class project on creative thinking, built with AI assistance from Claude. Brutethink comes from Michael Michalko's book *Thinkertoys*.
