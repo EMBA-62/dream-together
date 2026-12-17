@@ -7,6 +7,7 @@ What if two data centers rehearsed losing each other every night?
 | Page | What it does |
 |---|---|
 | [Beat the dream](https://emba-62.github.io/dream-together/prototype.html) | Arrange the servers, lose St. Louis, then let a year pass and see how your plan holds up |
+| [Your cluster](https://emba-62.github.io/dream-together/clusters.html) | Compare dedicated, mixed and oversubscribed clusters, and three ways of arranging them |
 | [Idea tool](https://emba-62.github.io/dream-together/brutethink.html) | The random-word exercise that led to the idea, one word at a time, for any problem |
 | [Printable worksheet](https://emba-62.github.io/dream-together/worksheet.html) | The same exercise on paper, two sides, alone or in a group |
 
